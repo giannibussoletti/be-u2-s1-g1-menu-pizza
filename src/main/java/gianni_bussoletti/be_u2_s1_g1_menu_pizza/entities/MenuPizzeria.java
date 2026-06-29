@@ -18,7 +18,7 @@ public abstract class MenuPizzeria {
 
     @Override
     public String toString() {
-        return "\ncalorie: " + calorie +
-                "\nprezzo: " + prezzo;
+        return "\ncalorie: " + calorie + " kcal" +
+                "\nprezzo: " + prezzo + "€";
     }
 }

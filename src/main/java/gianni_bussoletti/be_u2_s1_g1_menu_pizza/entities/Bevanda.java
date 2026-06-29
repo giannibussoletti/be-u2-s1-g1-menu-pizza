@@ -29,8 +29,7 @@ public class Bevanda extends MenuPizzeria {
 
     @Override
     public String toString() {
-        return "\n" + bevanda + " " + litri + "l - " +
-                tassoAlcolico + "%" +
+        return "\n" + bevanda + " (" + litri + "l - " + tassoAlcolico + "%)" +
                 super.toString();
     }
 }
