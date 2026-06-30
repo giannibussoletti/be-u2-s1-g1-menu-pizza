@@ -2,26 +2,21 @@ package gianni_bussoletti.be_u2_s1_g1_menu_pizza.config;
 
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Bevanda;
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Pizza;
+import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.PrintMenu;
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Topping;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Arrays;
+import java.util.List;
+
 @Configuration
 public class ConfigClass {
 
-    @Bean
-    public Pizza getPizzaMargherita() {
-        return new Pizza("Margherita", "pomodoro, formaggio", 1140, 4.99);
-    }
 
     @Bean
-    public Pizza getPizzaHawaiiana() {
-        return new Pizza("Hawaiiana", "pomodoro, formaggio, prosciutto, ananas", 1024, 6.49);
-    }
-
-    @Bean
-    public Pizza getPizzaSalame() {
-        return new Pizza("col Salame", "pomodoro, formaggio,salame", 1160, 5.99);
+    public Topping getPomodoro() {
+        return new Topping(92, 0.69, "Formaggio");
     }
 
     @Bean
@@ -50,6 +45,25 @@ public class ConfigClass {
     }
 
     @Bean
+    public Pizza getPizzaMargherita() {
+        List<Topping> margherita = Arrays.asList(getPomodoro(), getFormaggio());
+
+        return new Pizza("Margherita", margherita, 1140, 4.99);
+    }
+
+    @Bean
+    public Pizza getPizzaHawaiiana() {
+        List<Topping> hawaiiana = Arrays.asList(getPomodoro(), getFormaggio(), getProsciutto(), getAnanas());
+        return new Pizza("Hawaiiana", hawaiiana, 1024, 6.49);
+    }
+
+    @Bean
+    public Pizza getPizzaSalame() {
+        List<Topping> salame = Arrays.asList(getPomodoro(), getFormaggio(), getSalame());
+        return new Pizza("col Salame", salame, 1160, 5.99);
+    }
+
+    @Bean
     public Bevanda getLimonata() {
         return new Bevanda(128, 1.29, "Limonata", 0.33);
     }
@@ -64,19 +78,14 @@ public class ConfigClass {
         return new Bevanda(607, 7.49, "Vino", 0.75, 13);
     }
 
-//    @Bean
-//    public Pizza getPizze(String ingredienti, double calorie, double prezzo) {
-//        return new Pizza();
-//    }
-//
-//    @Bean
-//    public Bevanda getBevandeAnalcoliche(double calorie, double prezzo, String bevanda, double litri) {
-//        return new Bevanda(calorie, prezzo, bevanda, litri);
-//    }
-//
-//    @Bean
-//    public Topping getTopping(double calorie, double prezzo, String topping) {
-//        return new Topping(prezzo, calorie, topping);
-//    }
+    @Bean
+    public PrintMenu printMenu() {
+        List<Pizza> menuPizza = Arrays.asList(getPizzaMargherita(), getPizzaHawaiiana(), getPizzaSalame());
+        List<Topping> menuTopping = Arrays.asList(getFormaggio(), getAnanas(), getCipolle(), getSalame(), getProsciutto());
+        List<Bevanda> menuBevanda = Arrays.asList(getVino(), getAcqua(), getLimonata());
+
+        return new PrintMenu(menuPizza, menuTopping, menuBevanda);
+    }
+
 
 }

@@ -8,28 +8,25 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Bevanda extends MenuPizzeria {
-    private String bevanda;
+    private String nome;
     private double litri;
     private double tassoAlcolico;
 
 
-    public Bevanda(double calorie, double prezzo, String bevanda, double litri, double tassoAlcolico) {
-        super(calorie, prezzo);
-        this.bevanda = bevanda;
+    public Bevanda(double calorie, double prezzo, String nome, double litri, double tassoAlcolico) {
+        super(calorie, prezzo, nome);
         this.litri = litri;
         this.tassoAlcolico = tassoAlcolico;
     }
 
-    public Bevanda(double calorie, double prezzo, String bevanda, double litri) {
-        super(calorie, prezzo);
-        this.bevanda = bevanda;
+    public Bevanda(double calorie, double prezzo, String nome, double litri) {
+        super(calorie, prezzo, nome);
         this.litri = litri;
 
     }
 
     @Override
     public String toString() {
-        return "\n" + bevanda + " (" + litri + "l - " + tassoAlcolico + "%)" +
-                super.toString();
+        return super.toString() + " (" + litri + "l - " + tassoAlcolico + "%)";
     }
 }

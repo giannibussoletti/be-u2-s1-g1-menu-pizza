@@ -10,15 +10,17 @@ import lombok.Setter;
 public abstract class MenuPizzeria {
     private double calorie;
     private double prezzo;
+    private String nome;
 
-    public MenuPizzeria(double calorie, double prezzo) {
+    public MenuPizzeria(double calorie, double prezzo, String nome) {
         this.calorie = calorie;
         this.prezzo = prezzo;
+        this.nome = nome;
     }
 
     @Override
     public String toString() {
-        return "\ncalorie: " + calorie + " kcal" +
+        return "\n" + nome + "\ncalorie: " + calorie + " kcal" +
                 "\nprezzo: " + prezzo + "€";
     }
 }
