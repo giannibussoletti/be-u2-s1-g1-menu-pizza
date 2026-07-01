@@ -12,11 +12,12 @@ public class Topping extends MenuPizzeria {
 
 
     public Topping(double calorie, double prezzo, String nome) {
-        super(calorie, prezzo, nome);
+        super(calorie, prezzo);
+        this.nome = nome;
     }
 
     @Override
     public String toString() {
-        return "\n" + super.toString();
+        return "\n" + nome + super.toString();
     }
 }

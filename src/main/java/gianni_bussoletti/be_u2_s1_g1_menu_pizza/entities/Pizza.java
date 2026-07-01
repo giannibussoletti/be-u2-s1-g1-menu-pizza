@@ -14,13 +14,15 @@ public class Pizza extends MenuPizzeria {
     private String nome;
     private Topping topping;
 
+
     public Pizza(String nome, List<Topping> toppings, double calorie, double prezzo) {
-        super(calorie, prezzo, nome);
+        super(calorie, prezzo);
         this.toppings = toppings;
+        this.nome = nome;
     }
 
     @Override
     public String toString() {
-        return "\nPizza: " + toppings + super.toString();
+        return "\nPizza " + nome + "\n" + toppings + "\n" + super.toString();
     }
 }

@@ -14,19 +14,21 @@ public class Bevanda extends MenuPizzeria {
 
 
     public Bevanda(double calorie, double prezzo, String nome, double litri, double tassoAlcolico) {
-        super(calorie, prezzo, nome);
+        super(calorie, prezzo);
         this.litri = litri;
         this.tassoAlcolico = tassoAlcolico;
+        this.nome = nome;
     }
 
     public Bevanda(double calorie, double prezzo, String nome, double litri) {
-        super(calorie, prezzo, nome);
+        super(calorie, prezzo);
         this.litri = litri;
+        this.nome = nome;
 
     }
 
     @Override
     public String toString() {
-        return super.toString() + " (" + litri + "l - " + tassoAlcolico + "%)";
+        return "\n" + nome + " (" + litri + "l - " + tassoAlcolico + "%)" + super.toString();
     }
 }

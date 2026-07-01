@@ -2,21 +2,24 @@ package gianni_bussoletti.be_u2_s1_g1_menu_pizza.config;
 
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Bevanda;
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Pizza;
-import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.PrintMenu;
+import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Tavolo;
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities.Topping;
+import gianni_bussoletti.be_u2_s1_g1_menu_pizza.enums.StatoTavolo;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
 import java.util.Arrays;
 import java.util.List;
 
 @Configuration
+@PropertySource("application.properties")
 public class ConfigClass {
-
 
     @Bean
     public Topping getPomodoro() {
-        return new Topping(92, 0.69, "Formaggio");
+        return new Topping(120, 0.50, "Pomodoro");
     }
 
     @Bean
@@ -78,14 +81,30 @@ public class ConfigClass {
         return new Bevanda(607, 7.49, "Vino", 0.75, 13);
     }
 
-    @Bean
-    public PrintMenu printMenu() {
-        List<Pizza> menuPizza = Arrays.asList(getPizzaMargherita(), getPizzaHawaiiana(), getPizzaSalame());
-        List<Topping> menuTopping = Arrays.asList(getFormaggio(), getAnanas(), getCipolle(), getSalame(), getProsciutto());
-        List<Bevanda> menuBevanda = Arrays.asList(getVino(), getAcqua(), getLimonata());
 
-        return new PrintMenu(menuPizza, menuTopping, menuBevanda);
+    @Bean
+    public Tavolo getTavolo1(@Value("${coperto.costo}") double costoCoperto) {
+        return new Tavolo(1, 10, StatoTavolo.LIBERO, costoCoperto);
     }
+
+    @Bean
+    public Tavolo getTavolo2(@Value("${coperto.costo}") double costoCoperto) {
+        return new Tavolo(2, 4, StatoTavolo.LIBERO, costoCoperto);
+    }
+
+    @Bean
+    public Tavolo getTavolo3(@Value("${coperto.costo}") double costoCoperto) {
+        return new Tavolo(3, 5, StatoTavolo.LIBERO, costoCoperto);
+
+    }
+//    @Bean
+//    public PrintMenu printMenu() {
+//        List<Pizza> menuPizza = Arrays.asList(getPizzaMargherita(), getPizzaHawaiiana(), getPizzaSalame());
+//        List<Topping> menuTopping = Arrays.asList(getFormaggio(), getAnanas(), getCipolle(), getSalame(), getProsciutto());
+//        List<Bevanda> menuBevanda = Arrays.asList(getVino(), getAcqua(), getLimonata());
+//
+//        return new PrintMenu(menuPizza, menuTopping, menuBevanda);
+//    }
 
 
 }
