@@ -1,6 +1,7 @@
 package gianni_bussoletti.be_u2_s1_g1_menu_pizza.entities;
 
 import gianni_bussoletti.be_u2_s1_g1_menu_pizza.enums.StatoOrdine;
+import gianni_bussoletti.be_u2_s1_g1_menu_pizza.exceptions.NumeroMassimoCopertiException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -22,11 +23,15 @@ public class SingoloOrdine {
 
     public SingoloOrdine(int numeroCoperti, Tavolo tavolo) {
         Random r = new Random();
+        this.tavolo = tavolo;
+
+        if (numeroCoperti > this.tavolo.getNumeroCopertiMassimo()) {
+            throw new NumeroMassimoCopertiException(this.tavolo.getNumeroTavolo());
+        }
         this.numeroOrdine = r.nextInt(100, 10000);
         this.menuPizzeria = new ArrayList<>();
         this.numeroCoperti = numeroCoperti;
         this.oraAcquisizione = LocalTime.now();
-        this.tavolo = tavolo;
         this.statoOrdine = StatoOrdine.IN_CORSO;
     }
 

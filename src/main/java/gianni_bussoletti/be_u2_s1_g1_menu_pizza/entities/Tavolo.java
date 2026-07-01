@@ -12,7 +12,6 @@ public class Tavolo {
     private StatoTavolo statoTavolo;
     private double costoCoperto;
 
-    
     @Override
     public String toString() {
         return

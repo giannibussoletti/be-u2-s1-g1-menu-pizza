@@ -89,7 +89,7 @@ public class ConfigClass {
 
     @Bean
     public Tavolo getTavolo2(@Value("${coperto.costo}") double costoCoperto) {
-        return new Tavolo(2, 4, StatoTavolo.LIBERO, costoCoperto);
+        return new Tavolo(2, 2, StatoTavolo.LIBERO, costoCoperto);
     }
 
     @Bean
